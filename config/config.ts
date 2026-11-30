@@ -7,12 +7,12 @@ export default defineConfig({
     {
       name: 'description',
       content:
-        'Modular operating system for African trade. Manage sales, inventory, accounting, mobile-money liquidity, and payments across your business ecosystem.',
+        'Modular operating system for African trade. Manage sales, inventory, accounting, payroll, CRM and KRA eTIMS across your business ecosystem.',
     },
     {
       name: 'keywords',
       content:
-        'BasepointCloud, Base Duka, Base Pesa, Base Smart Reja, Base Bandu, Base Mteja, Base Dala, Mobile Money POS, Inventory Financing Kenya, POS System Kenya',
+        'BasepointCloud, Base Duka, Base Pesa, Base Bandu, Base Mteja, Base Dala, Base One App, Biashara AI, eTIMS POS Kenya, POS System Kenya',
     },
     { property: 'og:site_name', content: 'BasepointCloud' },
     { property: 'og:type', content: 'website' },
@@ -38,7 +38,7 @@ gtag('config', 'G-BHYMHYB41H');`,
         colorInfo: '#0800F0', // electric
         colorWarning: '#F7B344', // orange
         colorError: '#ff4d4f',
-        fontFamily: 'Outfit, sans-serif',
+        fontFamily: 'Figtree, Segoe UI, sans-serif',
         borderRadius: 12,
         colorTextBase: '#1F2B5D',
         colorBgBase: '#ffffff',
@@ -90,10 +90,14 @@ gtag('config', 'G-BHYMHYB41H');`,
     { rel: 'preconnect', href: 'https://fonts.gstatic.com', crossorigin: '' },
     {
       rel: 'stylesheet',
-      href: 'https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap',
+      href: 'https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Figtree:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&display=swap',
     },
   ],
   routes: routes,
+  define: {
+    // Admin portal API that receives website sign-ups (POST /tenants/self-signup).
+    'process.env.SIGNUP_API_URL': process.env.SIGNUP_API_URL || '',
+  },
   npmClient: 'pnpm',
   tailwindcss: {},
 });

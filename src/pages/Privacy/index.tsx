@@ -76,12 +76,12 @@ const PrivacyPage: React.FC = () => {
             </ul>
           </section>
 
-          <section>
+          <section id="data-protection">
             <h2
               className="text-2xl font-bold mb-4"
               style={{ color: '#1F2B5D' }}
             >
-              Data Security
+              Data Protection and Security
             </h2>
             <p className="text-gray-600 leading-relaxed">
               We implement appropriate technical and organizational measures to

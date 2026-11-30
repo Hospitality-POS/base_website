@@ -1,51 +1,48 @@
+import { Outlet, useLocation } from '@umijs/max';
+import React, { useEffect, useState } from 'react';
+
 import CTASection from '@/components/CTASection';
 import Footer from '@/components/Footer';
 import Navbar from '@/components/Navbar';
 import PageLoader from '@/components/PageLoader';
-import { Outlet, useLocation } from '@umijs/max';
-import React, { useEffect, useState } from 'react';
+
+import '@/styles/base.css';
+
+// Pages that carry their own contact or sign-up form skip the closing band.
+const NO_CTA = ['/get-started', '/contact'];
 
 const LandingLayout: React.FC = () => {
-  const { pathname } = useLocation();
+  const { pathname, hash } = useLocation();
   const [initialLoading, setInitialLoading] = useState(true);
 
-  // Initial mount loading
+  // Brand spinner on first load
   useEffect(() => {
-    const timer = setTimeout(() => {
-      setInitialLoading(false);
-    }, 1200); // 1.2s for the brand to "pop"
+    const timer = setTimeout(() => setInitialLoading(false), 1200);
     return () => clearTimeout(timer);
   }, []);
 
-  // Scroll to top on route change
+  // Scroll to an anchor if present, otherwise to the top, on route change.
   useEffect(() => {
+    if (initialLoading) return;
+    if (hash) {
+      const el = document.getElementById(hash.slice(1));
+      if (el) {
+        setTimeout(() => el.scrollIntoView(), 0);
+        return;
+      }
+    }
     window.scrollTo(0, 0);
-  }, [pathname]);
+  }, [pathname, hash, initialLoading]);
 
-  if (initialLoading) {
-    return <PageLoader />;
-  }
+  if (initialLoading) return <PageLoader />;
 
   return (
-    <div
-      className="antialiased w-full min-h-screen relative overflow-x-hidden font-outfit"
-      style={{
-        backgroundColor: '#ffffff',
-        color: '#1F2B5D',
-        fontFamily: "'Outfit', sans-serif",
-      }}
-    >
-      {/* Shared Navigation */}
+    <div className="bp">
       <Navbar />
-
-      {/* Page Content */}
-      <main className="animate-fade-in">
+      <main>
         <Outlet />
-        {/* Shared CTA Section */}
-        <CTASection />
+        {!NO_CTA.includes(pathname) && <CTASection />}
       </main>
-
-      {/* Shared Footer */}
       <Footer />
     </div>
   );

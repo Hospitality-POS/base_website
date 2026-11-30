@@ -10,7 +10,35 @@ export const routes = [
       },
       {
         path: '/pricing',
-        redirect: '/contact',
+        component: './Pricing',
+      },
+      {
+        path: '/get-started',
+        component: './GetStarted',
+      },
+      {
+        path: '/industries',
+        component: './Industries',
+      },
+      {
+        path: '/industries/:slug',
+        component: './Industries/Detail',
+      },
+      {
+        path: '/etims',
+        component: './Etims',
+      },
+      {
+        path: '/base-one',
+        component: './Products/BaseOne',
+      },
+      {
+        path: '/biashara-ai',
+        component: './Products/BiasharaAI',
+      },
+      {
+        path: '/custom',
+        redirect: '/base-custom',
       },
       {
         path: '/contact',
@@ -34,7 +62,7 @@ export const routes = [
       },
       {
         path: '/base-smart-reja',
-        component: './Products/SmartReja',
+        redirect: '/biashara-ai',
       },
       {
         path: '/base-dala',

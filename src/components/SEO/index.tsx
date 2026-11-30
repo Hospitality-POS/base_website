@@ -15,9 +15,9 @@ const DEFAULT_DOMAIN = 'https://basepoint.co.ke';
 const DEFAULT_TITLE =
   'BasepointCloud — The Operating System for African Commerce';
 const DEFAULT_DESCRIPTION =
-  'Modular operating system for African trade. Manage sales, inventory, accounting, mobile-money liquidity, and payments across your business ecosystem.';
+  'Modular operating system for African trade. Manage sales, inventory, accounting, payroll, CRM and KRA eTIMS across your business ecosystem.';
 const DEFAULT_KEYWORDS =
-  'BasepointCloud, Base Duka, Base Pesa, Base Smart Reja, Base Bandu, Base Mteja, Base Dala, Mobile Money POS, Inventory Financing Kenya, POS System Kenya';
+  'BasepointCloud, Base Duka, Base Pesa, Base Bandu, Base Mteja, Base Dala, Base One App, Biashara AI, eTIMS POS Kenya, POS System Kenya';
 const DEFAULT_OG_IMAGE = `${DEFAULT_DOMAIN}/logo.png`;
 
 const SEO: React.FC<SEOProps> = ({
@@ -52,7 +52,7 @@ const SEO: React.FC<SEOProps> = ({
     },
     contactPoint: {
       '@type': 'ContactPoint',
-      telephone: '+254746665877',
+      telephone: '+254183240758',
       contactType: 'customer service',
       email: 'info@basepoint.co.ke',
     },

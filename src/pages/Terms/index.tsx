@@ -45,9 +45,8 @@ const TermsPage: React.FC = () => {
             </h2>
             <p className="text-gray-600 leading-relaxed">
               BasepointCloud provides business management solutions including
-              but not limited to inventory management, payment processing, HR
-              management, property management, and customer relationship
-              management tools.
+              but not limited to inventory management, HR management, property
+              management, and customer relationship management tools.
             </p>
           </section>
 

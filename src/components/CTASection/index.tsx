@@ -1,77 +1,117 @@
-import { history } from '@umijs/max';
-import { Button } from 'antd';
-import React from 'react';
+import { Link } from '@umijs/max';
+import React, { useState } from 'react';
 
-const CTASection: React.FC = () => {
+import CopyButton from '@/components/CopyButton';
+import { CONTACT, waLink } from '@/constants/site';
+
+interface Props {
+  title?: string;
+  text?: string;
+  cta?: string;
+  ctaTo?: string;
+}
+
+/** Closing band shown at the end of pages: sign-up CTA plus a WhatsApp form. */
+const CTASection: React.FC<Props> = ({
+  title = 'Open your first till today.',
+  text = 'Sign up in about five minutes. We activate your account within one working day.',
+  cta = 'Start your free month',
+  ctaTo = '/get-started',
+}) => {
+  const [name, setName] = useState('');
+  const [biz, setBiz] = useState('');
+  const [msg, setMsg] = useState('');
+  const [note, setNote] = useState('');
+
+  const message =
+    `Hi Base, I'm ${name.trim() || 'interested in Base'}${
+      biz.trim() ? ` from ${biz.trim()}` : ''
+    }.` + (msg.trim() ? `\n${msg.trim()}` : '');
+
   return (
-    <section className="py-24 px-6 bg-white">
-      <div
-        className="max-w-6xl mx-auto rounded-[3rem] p-12 lg:p-20 text-center relative overflow-hidden shadow-2xl"
-        style={{ backgroundColor: '#1F2B5D' }}
-      >
-        {/* Glow blobs */}
-        <div
-          className="absolute rounded-full pointer-events-none"
-          style={{
-            width: 256,
-            height: 256,
-            backgroundColor: 'rgba(138,254,167,0.3)',
-            filter: 'blur(60px)',
-            top: -50,
-            right: -50,
-          }}
-        />
-        <div
-          className="absolute rounded-full pointer-events-none"
-          style={{
-            width: 256,
-            height: 256,
-            backgroundColor: 'rgba(8,0,240,0.4)',
-            filter: 'blur(60px)',
-            bottom: -50,
-            left: -50,
-          }}
-        />
-
-        <div className="relative z-10 max-w-3xl mx-auto">
-          <h2 className="text-4xl lg:text-6xl font-bold text-white mb-6 font-outfit">
-            Ready to start{' '}
-            <span style={{ color: '#8AFEA7' }}>achieving more?</span>
-          </h2>
-          <p
-            className="text-lg mb-10 font-outfit"
-            style={{ color: 'rgba(255,255,255,0.7)' }}
-          >
-            Join thousands of African businesses using Basepoint to scale their
-            operations, simplify management, and boost sales.
-          </p>
-
-          {/* CTA buttons */}
-          <div className="flex flex-col sm:flex-row items-center justify-center gap-4 w-full max-w-md mx-auto">
-            <Button
-              type="primary"
-              size="large"
-              onClick={() => history.push('/contact')}
-              className="w-full sm:w-auto h-auto px-8 py-4 rounded-full font-bold font-outfit bg-mint border-mint text-navy hover:bg-white hover:border-white transition-all shadow-xl shadow-mint/20"
-            >
-              Create Free Account
-            </Button>
-            <Button
-              size="large"
-              ghost
-              onClick={() => history.push('/contact')}
-              className="w-full sm:w-auto h-auto px-8 py-4 rounded-full font-bold font-outfit text-white border-white/30 hover:border-white hover:bg-white/10 transition-all"
-            >
-              Talk to Sales
-            </Button>
+    <section className="section" id="contact-band">
+      <div className="wrap">
+        <div className="closing">
+          <div style={{ display: 'grid', gap: 14 }}>
+            <h2>{title}</h2>
+            <p>{text}</p>
+            <div className="cta-row" style={{ marginTop: 10 }}>
+              <Link className="btn btn-go" to={ctaTo}>
+                {cta}
+              </Link>
+            </div>
           </div>
-
-          <p
-            className="mt-6 text-sm font-outfit"
-            style={{ color: 'rgba(255,255,255,0.5)' }}
+          <form
+            className="wa-form"
+            onSubmit={(e) => e.preventDefault()}
+            aria-label="Message us on WhatsApp"
           >
-            No credit card required • 14-day free trial on premium features
-          </p>
+            <b style={{ fontFamily: 'var(--f-display)', fontSize: '1.15rem' }}>
+              Rather talk first?
+            </b>
+            <input
+              id="ct-name"
+              type="text"
+              placeholder="Your name"
+              aria-label="Your name"
+              autoComplete="name"
+              value={name}
+              onChange={(e) => {
+                setName(e.target.value);
+                setNote('');
+              }}
+            />
+            <input
+              id="ct-biz"
+              type="text"
+              placeholder="Business name (optional)"
+              aria-label="Business name"
+              autoComplete="organization"
+              value={biz}
+              onChange={(e) => setBiz(e.target.value)}
+            />
+            <textarea
+              id="ct-msg"
+              placeholder="What do you sell, and how many branches?"
+              aria-label="Message"
+              value={msg}
+              onChange={(e) => setMsg(e.target.value)}
+            />
+            <a
+              className="btn btn-go"
+              href={waLink(message)}
+              target="_blank"
+              rel="noopener noreferrer"
+              onClick={(e) => {
+                if (!name.trim()) {
+                  e.preventDefault();
+                  setNote('Add your name first.');
+                  document.getElementById('ct-name')?.focus();
+                  return;
+                }
+                setNote(
+                  'WhatsApp opens in a new tab with your message ready to send.',
+                );
+              }}
+            >
+              Send on WhatsApp
+            </a>
+            <p className="ok-msg" aria-live="polite">
+              {note}
+            </p>
+            <div className="reach">
+              <div>
+                <span>WhatsApp / call</span>
+                <b className="sel">{CONTACT.phoneDisplay}</b>
+                <CopyButton value={CONTACT.phoneDisplay.replace(/\s/g, '')} />
+              </div>
+              <div>
+                <span>Email</span>
+                <b className="sel">{CONTACT.email}</b>
+                <CopyButton value={CONTACT.email} />
+              </div>
+            </div>
+          </form>
         </div>
       </div>
     </section>
