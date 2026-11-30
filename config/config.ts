@@ -97,6 +97,8 @@ gtag('config', 'G-BHYMHYB41H');`,
   define: {
     // Admin portal API that receives website sign-ups (POST /tenants/self-signup).
     'process.env.SIGNUP_API_URL': process.env.SIGNUP_API_URL || '',
+    // Santa hat on the logo: on | off | auto (1 Dec – 5 Jan). Same as biggie_pos.
+    'process.env.CHRISTMAS_MODE': process.env.CHRISTMAS_MODE || 'auto',
   },
   npmClient: 'pnpm',
   tailwindcss: {},

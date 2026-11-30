@@ -1,6 +1,7 @@
 import { Link, useLocation } from '@umijs/max';
 import React, { useEffect, useRef, useState } from 'react';
 
+import { ChristmasHat } from '@/components/seasonal';
 import { INDUSTRIES } from '@/constants/industries';
 import { displayName, LOGIN_URL, PRODUCTS } from '@/constants/site';
 
@@ -44,7 +45,9 @@ const Navbar: React.FC = () => {
     <header className="topbar">
       <nav className="wrap nav" aria-label="Main">
         <Link className="logo" to="/" aria-label="Base home">
-          <img src="/base-logo.png" alt="base" width={75} height={30} />
+          <ChristmasHat size={16}>
+            <img src="/base-logo.png" alt="base" width={75} height={30} />
+          </ChristmasHat>
         </Link>
         <div className="nav-links" ref={ddRef}>
           <div className={`dd${dd === 'products' ? ' open' : ''}`}>

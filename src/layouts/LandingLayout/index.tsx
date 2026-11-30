@@ -5,6 +5,7 @@ import CTASection from '@/components/CTASection';
 import Footer from '@/components/Footer';
 import Navbar from '@/components/Navbar';
 import PageLoader from '@/components/PageLoader';
+import { ChristmasBanner } from '@/components/seasonal';
 
 import '@/styles/base.css';
 
@@ -38,6 +39,8 @@ const LandingLayout: React.FC = () => {
 
   return (
     <div className="bp">
+      {/* Scrolls away; the header below stays stuck to the top. */}
+      <ChristmasBanner />
       <Navbar />
       <main>
         <Outlet />

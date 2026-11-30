@@ -1,5 +1,7 @@
 import React from 'react';
 
+import { ChristmasHat } from '@/components/seasonal';
+
 const PageLoader: React.FC = () => {
   return (
     <div className="fixed inset-0 z-[9999] flex items-center justify-center bg-white">
@@ -17,11 +19,13 @@ const PageLoader: React.FC = () => {
           />
 
           <div className="relative w-24 h-24 flex items-center justify-center z-10">
-            <img
-              src="/base-logo.png"
-              alt="Loading..."
-              className="w-full h-full object-contain animate-float"
-            />
+            <ChristmasHat size={30}>
+              <img
+                src="/base-logo.png"
+                alt="Loading..."
+                className="w-full h-full object-contain animate-float"
+              />
+            </ChristmasHat>
           </div>
         </div>
 

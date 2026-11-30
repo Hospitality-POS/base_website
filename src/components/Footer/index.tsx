@@ -1,6 +1,7 @@
 import { Link } from '@umijs/max';
 import React from 'react';
 
+import { ChristmasHat } from '@/components/seasonal';
 import {
   CONTACT,
   displayName,
@@ -15,13 +16,15 @@ const Footer: React.FC = () => (
       <div className="foot-grid">
         <div>
           <Link className="logo" to="/" aria-label="Base home">
-            <img
-              src="/base-logo.png"
-              alt="base"
-              width={70}
-              height={28}
-              style={{ height: 28 }}
-            />
+            <ChristmasHat size={14}>
+              <img
+                src="/base-logo.png"
+                alt="base"
+                width={70}
+                height={28}
+                style={{ height: 28 }}
+              />
+            </ChristmasHat>
           </Link>
           <p style={{ maxWidth: '34ch' }}>
             Modern, unified tools for African businesses to sell more, manage
