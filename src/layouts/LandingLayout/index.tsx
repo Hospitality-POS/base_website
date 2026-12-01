@@ -6,15 +6,21 @@ import Footer from '@/components/Footer';
 import Navbar from '@/components/Navbar';
 import PageLoader from '@/components/PageLoader';
 import { ChristmasBanner } from '@/components/seasonal';
+import { captureReferral } from '@/utils/referral';
 
 import '@/styles/base.css';
 
 // Pages that carry their own contact or sign-up form skip the closing band.
-const NO_CTA = ['/get-started', '/contact'];
+const NO_CTA = ['/get-started', '/contact', '/collabs'];
 
 const LandingLayout: React.FC = () => {
-  const { pathname, hash } = useLocation();
+  const { pathname, hash, search } = useLocation();
   const [initialLoading, setInitialLoading] = useState(true);
+
+  // Collabs: remember ?ref=CODE from any page for 30 days
+  useEffect(() => {
+    if (search) captureReferral(search);
+  }, [search]);
 
   // Brand spinner on first load
   useEffect(() => {

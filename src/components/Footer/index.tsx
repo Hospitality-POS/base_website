@@ -94,6 +94,9 @@ const Footer: React.FC = () => (
               <Link to="/contact">Contact us</Link>
             </li>
             <li>
+              <Link to="/collabs">Collabs: partner programme</Link>
+            </li>
+            <li>
               <Link to="/base-custom">Custom solutions</Link>
             </li>
             <li>
@@ -108,6 +111,9 @@ const Footer: React.FC = () => (
           <ul>
             <li>
               <Link to="/terms">Terms and conditions</Link>
+            </li>
+            <li>
+              <Link to="/collabs-terms">Collabs terms</Link>
             </li>
             <li>
               <Link to="/privacy">Privacy policy</Link>

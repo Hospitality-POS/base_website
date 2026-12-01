@@ -13,6 +13,14 @@ export const routes = [
         component: './Pricing',
       },
       {
+        path: '/collabs',
+        component: './Collabs',
+      },
+      {
+        path: '/collabs-terms',
+        component: './CollabsTerms',
+      },
+      {
         path: '/paye-calculator',
         component: './PayeCalculator',
       },

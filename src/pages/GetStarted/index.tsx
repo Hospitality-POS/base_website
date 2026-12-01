@@ -17,6 +17,7 @@ import {
   SIGNUP_API,
   waLink,
 } from '@/constants/site';
+import { clearReferral, getReferral } from '@/utils/referral';
 
 const DRAFT = 'base-onboarding-v2';
 const CHECKS = 'base-checklist';
@@ -161,6 +162,20 @@ const GetStarted: React.FC = () => {
   const [errs, setErrs] = useState<Record<string, string>>({});
   const [busy, setBusy] = useState(false);
   const [honeypot, setHoneypot] = useState('');
+  // Collabs referral: code from ?ref= (kept 30 days) and the partner's name
+  const [referral, setReferral] = useState<{
+    code: string;
+    name?: string;
+  } | null>(null);
+  useEffect(() => {
+    const code = getReferral();
+    if (!code) return;
+    setReferral({ code });
+    fetch(`${SIGNUP_API}/api/collabs/code/${encodeURIComponent(code)}`)
+      .then((r) => (r.ok ? r.json() : null))
+      .then((b) => b?.data?.name && setReferral({ code, name: b.data.name }))
+      .catch(() => undefined);
+  }, []);
   const [apiErr, setApiErr] = useState('');
   const [done, setDone] = useState<{ ref: string; at: string } | null>(null);
   const [checks, setChecks] = useState<Record<string, boolean>>({});
@@ -318,6 +333,7 @@ const GetStarted: React.FC = () => {
     notes: f.notes.trim(),
     terms_accepted: f.terms,
     company_website: honeypot,
+    referral_code: referral?.code || undefined,
   });
 
   /**
@@ -331,6 +347,11 @@ const GetStarted: React.FC = () => {
     const main = p.products.find((x) => x.product === 'duka') || p.products[0];
     const info = [
       'Self sign-up from the website (awaiting activation)',
+      referral?.code
+        ? `Referral code: ${referral.code}${
+            referral.name ? ` (${referral.name})` : ''
+          }`
+        : null,
       `Owner: ${p.owner_name} (${p.owner_role})`,
       `Products: ${p.products
         .map((x) => x.plan_name || `${cap(x.product)} ${cap(x.plan)}`)
@@ -413,6 +434,7 @@ const GetStarted: React.FC = () => {
       });
       try {
         localStorage.removeItem(DRAFT);
+        clearReferral();
       } catch {
         /* ignore */
       }
@@ -502,6 +524,11 @@ const GetStarted: React.FC = () => {
         <div className="page-head" style={{ paddingBottom: 22 }} id="onb-top">
           <span className="eyebrow">Free for 30 days</span>
           <h1>Open your Base account.</h1>
+          {referral?.name && (
+            <p className="fact" style={{ justifySelf: 'start' }}>
+              Referred by {referral.name}
+            </p>
+          )}
           <p className="lede">
             Five short steps. Your progress is saved on this device.
           </p>
