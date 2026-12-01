@@ -37,6 +37,8 @@ const DEFAULTS = {
   setup: 'none',
   name: '',
   type: '',
+  // What the business is, when "Other" is the type
+  typeOther: '',
   size: 'Small',
   street: '',
   city: 'Nairobi',
@@ -269,6 +271,8 @@ const GetStarted: React.FC = () => {
     if (i === 1) {
       if (!f.name.trim()) e.name = 'Enter the name customers know you by.';
       if (!f.type) e.type = 'Choose the closest match.';
+      else if (f.type === 'Other' && !(f.typeOther || '').trim())
+        e.typeOther = 'Tell us what kind of business it is.';
       if (!f.city.trim()) e.city = 'Enter the town your main branch is in.';
     }
     if (i === 2 && f.vat) {
@@ -300,6 +304,10 @@ const GetStarted: React.FC = () => {
       ?.scrollIntoView({ behavior: 'smooth', block: 'start' });
   };
 
+  // "Other" sends what the visitor typed, for an admin to link to a type
+  const businessType =
+    f.type === 'Other' ? (f.typeOther || '').trim() || 'Other' : f.type;
+
   /** Body for POST /tenants/self-signup on the admin API. */
   const payload = () => ({
     name: f.name.trim(),
@@ -307,7 +315,7 @@ const GetStarted: React.FC = () => {
     phone: normPhone(f.phone),
     owner_name: f.owner.trim(),
     owner_role: f.role,
-    business_type: f.type,
+    business_type: businessType,
     business_size: f.size,
     subscription_cycle: f.cycle,
     address: { street: f.street.trim(), city: f.city.trim(), country: 'Kenya' },
@@ -458,7 +466,7 @@ const GetStarted: React.FC = () => {
   };
 
   const waFallback = waLink(
-    `Hi Base, I'd like to open an account.\nBusiness: ${f.name}\nType: ${f.type}\nTown: ${f.city}\nProducts: ${productList}\nOwner: ${f.owner} (${f.role})\nEmail: ${f.email}\nPhone: ${f.phone}`,
+    `Hi Base, I'd like to open an account.\nBusiness: ${f.name}\nType: ${businessType}\nTown: ${f.city}\nProducts: ${productList}\nOwner: ${f.owner} (${f.role})\nEmail: ${f.email}\nPhone: ${f.phone}`,
   );
 
   const CHECKLIST: [string, string, string][] = [
@@ -703,6 +711,22 @@ const GetStarted: React.FC = () => {
                         ))}
                       </select>
                     </Field>
+                    {f.type === 'Other' && (
+                      <Field
+                        id="o-type-other"
+                        label="What kind of business?"
+                        err={errs.typeOther}
+                      >
+                        <input
+                          id="o-type-other"
+                          type="text"
+                          maxLength={80}
+                          placeholder="e.g. Car wash, School, Butchery"
+                          value={f.typeOther || ''}
+                          onChange={(e) => up('typeOther', e.target.value)}
+                        />
+                      </Field>
+                    )}
                     <Field id="o-size" label="Team size">
                       <select
                         id="o-size"
@@ -976,7 +1000,7 @@ const GetStarted: React.FC = () => {
                     ])}
                     {rv('Business', 1, [
                       ['Name', f.name],
-                      ['Type', f.type],
+                      ['Type', businessType],
                       [
                         'Location',
                         [f.street, f.city].filter(Boolean).join(', '),
