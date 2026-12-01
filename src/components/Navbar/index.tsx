@@ -154,6 +154,7 @@ const Navbar: React.FC = () => {
             <Link to="/pricing">Pricing</Link>
             <Link to="/paye-calculator">PAYE calculator</Link>
             <Link to="/contact">Contact</Link>
+            <Link to="/collabs">Collabs partner programme</Link>
             <Link className="btn btn-go" to="/get-started">
               Start your free month
             </Link>
