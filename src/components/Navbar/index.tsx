@@ -106,6 +106,9 @@ const Navbar: React.FC = () => {
           <Link to="/pricing" className={on('/pricing')}>
             Pricing
           </Link>
+          <Link to="/paye-calculator" className={on('/paye-calculator')}>
+            PAYE calculator
+          </Link>
           <Link to="/contact" className={on('/contact')}>
             Contact
           </Link>
@@ -149,6 +152,7 @@ const Navbar: React.FC = () => {
             <span className="sub">Explore</span>
             <Link to="/etims">eTIMS &amp; compliance</Link>
             <Link to="/pricing">Pricing</Link>
+            <Link to="/paye-calculator">PAYE calculator</Link>
             <Link to="/contact">Contact</Link>
             <Link className="btn btn-go" to="/get-started">
               Start your free month

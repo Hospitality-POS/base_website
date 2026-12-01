@@ -290,11 +290,11 @@ export const PRODUCTS: Product[] = [
       title: 'Payslip · Wanjiru K. · November',
       kpis: [
         ['Gross', '65,000'],
-        ['Deductions', '17,678'],
-        ['Net pay', '47,322'],
+        ['Deductions', '16,547'],
+        ['Net pay', '48,453'],
       ],
       rows: [
-        ['PAYE', '11,015.30'],
+        ['PAYE', '9,884.60'],
         ['NSSF', '3,900.00'],
         ['SHIF 2.75%', '1,787.50'],
         ['Housing Levy 1.5%', '975.00'],

@@ -436,7 +436,7 @@ const LandingPage: React.FC = () => {
                   </tr>
                   <tr>
                     <td>PAYE</td>
-                    <td>−11,015.30</td>
+                    <td>−9,884.60</td>
                   </tr>
                   <tr>
                     <td>NSSF</td>
@@ -452,7 +452,7 @@ const LandingPage: React.FC = () => {
                   </tr>
                   <tr>
                     <td>Net pay</td>
-                    <td>47,322.20</td>
+                    <td>48,452.90</td>
                   </tr>
                 </tbody>
               </table>

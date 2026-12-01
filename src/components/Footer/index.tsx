@@ -63,6 +63,9 @@ const Footer: React.FC = () => (
               <Link to="/pricing">Pricing</Link>
             </li>
             <li>
+              <Link to="/paye-calculator">PAYE calculator</Link>
+            </li>
+            <li>
               <Link to="/pricing#calculator">Cost estimate</Link>
             </li>
             <li>
