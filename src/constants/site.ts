@@ -26,19 +26,11 @@ export const waLink = (text?: string) =>
  * Admin portal API that receives website sign-ups.
  * The form posts to `${SIGNUP_API}/tenants/self-signup`, which creates the
  * tenant awaiting activation in the tenant portal.
- *
- * - `pnpm dev` / `max dev` (development): the local admin API on
- *   http://localhost:3010, so Collabs, plans and sign-ups use your local
- *   `admin_portal_api` (`yarn start`).
- * - Production builds (Vercel): the live admin API — visitors' browsers
- *   cannot reach your localhost.
- * Set SIGNUP_API_URL to override either.
+ * Defaults to production; set SIGNUP_API_URL at build time to use another
+ * API (for example http://localhost:3010 when testing locally).
  */
 export const SIGNUP_API: string =
-  (process.env.SIGNUP_API_URL as string) ||
-  (process.env.NODE_ENV === 'development'
-    ? 'http://localhost:3010'
-    : 'https://api.admin.reliatech.co.ke');
+  (process.env.SIGNUP_API_URL as string) || 'https://api.admin.reliatech.co.ke';
 
 export const fmt = (n: number) => Math.round(n).toLocaleString('en-KE');
 export const cap = (s: string) => s.charAt(0).toUpperCase() + s.slice(1);
