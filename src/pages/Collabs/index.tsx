@@ -28,7 +28,12 @@ const EMPTY = {
 };
 
 const CollabsPage: React.FC = () => {
-  const [rate, setRate] = useState<number>(DEFAULT_RATE);
+  // Programme default from Collabs → Settings in the portal. null while loading.
+  const [rate, setRate] = useState<number | null>(null);
+  const r = rate ?? DEFAULT_RATE;
+  const pct = rate === null ? '…' : `${rate}%`;
+  const earn = (base: number) =>
+    rate === null ? '…' : ((base * rate) / 100).toLocaleString('en-KE');
   const [f, setF] = useState(EMPTY);
   const [honeypot, setHoneypot] = useState('');
   const [errs, setErrs] = useState<Record<string, string>>({});
@@ -41,9 +46,9 @@ const CollabsPage: React.FC = () => {
       .then((r) => (r.ok ? r.json() : null))
       .then((b) => {
         const v = Number(b?.data?.default_commission_rate);
-        if (v > 0) setRate(v);
+        setRate(Number.isFinite(v) && v >= 0 ? v : DEFAULT_RATE);
       })
-      .catch(() => undefined);
+      .catch(() => setRate(DEFAULT_RATE));
   }, []);
 
   const up = (k: keyof typeof EMPTY, v: any) => {
@@ -135,7 +140,7 @@ const CollabsPage: React.FC = () => {
     <>
       <SEO
         title="Base Collabs | Earn recurring commission selling Base"
-        description={`Join Base Collabs and earn ${rate}% of every paid invoice from the businesses you bring to Base, for as long as they stay active.`}
+        description={`Join Base Collabs and earn ${r}% of every paid invoice from the businesses you bring to Base, for as long as they stay active.`}
         canonical="/collabs"
       />
 
@@ -147,7 +152,7 @@ const CollabsPage: React.FC = () => {
               Bring businesses to Base. <em>Earn every month.</em>
             </h1>
             <p className="lede">
-              Earn {rate}% of every paid invoice from the clients you bring, for
+              Earn {pct} of every paid invoice from the clients you bring, for
               as long as they stay active. Follow up your clients and your
               earnings in your own Collabs portal.
             </p>
@@ -160,7 +165,7 @@ const CollabsPage: React.FC = () => {
               </Link>
             </div>
             <ul className="ticks">
-              <li>{rate}% recurring commission</li>
+              <li>{pct} recurring commission</li>
               <li>Your own referral link</li>
               <li>Free to join</li>
             </ul>
@@ -181,15 +186,13 @@ const CollabsPage: React.FC = () => {
                 <div className="kpi">
                   <span>This month</span>
                   <b>
-                    {Math.round(12 * 3500 * (rate / 100)).toLocaleString(
-                      'en-KE',
-                    )}
+                    {Math.round(12 * 3500 * (r / 100)).toLocaleString('en-KE')}
                   </b>
                 </div>
                 <div className="kpi">
                   <span>Balance owed</span>
                   <b>
-                    {Math.round(12 * 3500 * (rate / 100) * 2).toLocaleString(
+                    {Math.round(12 * 3500 * (r / 100) * 2).toLocaleString(
                       'en-KE',
                     )}
                   </b>
@@ -206,7 +209,7 @@ const CollabsPage: React.FC = () => {
                 </div>
                 <div>
                   <span>Commission on KES 3,500 invoice</span>
-                  <span>{((3500 * rate) / 100).toLocaleString('en-KE')}</span>
+                  <span>{earn(3500)}</span>
                 </div>
               </div>
               <p className="mini">
@@ -253,7 +256,7 @@ const CollabsPage: React.FC = () => {
               <span className="t">4</span>
               <b>Earn</b>
               <span>
-                You earn {rate}% of every invoice they pay, excluding VAT, while
+                You earn {pct} of every invoice they pay, excluding VAT, while
                 they stay active. Base pays out what you are owed.
               </span>
             </li>
@@ -509,32 +512,22 @@ const CollabsPage: React.FC = () => {
             <aside className="side">
               <div className="sum">
                 <span className="eyebrow">Your commission</span>
-                <div className="big">{rate}%</div>
+                <div className="big">{pct}</div>
                 <div className="sub">
                   of every paid invoice, excluding VAT, while the client stays
                   active
                 </div>
                 <div className="line">
                   <span>Client on Duka Business</span>
-                  <span>
-                    KES {((3500 * rate) / 100).toLocaleString('en-KE')} / month
-                  </span>
+                  <span>KES {earn(3500)} / month</span>
                 </div>
                 <div className="line">
                   <span>Client on Pesa Starter</span>
-                  <span>
-                    KES {((1500 * rate) / 100).toLocaleString('en-KE')} / month
-                  </span>
+                  <span>KES {earn(1500)} / month</span>
                 </div>
                 <div className="line" style={{ border: 0 }}>
                   <span>5 of each</span>
-                  <span>
-                    KES{' '}
-                    {(((5 * 3500 + 5 * 1500) * rate) / 100).toLocaleString(
-                      'en-KE',
-                    )}{' '}
-                    / month
-                  </span>
+                  <span>KES {earn(5 * 3500 + 5 * 1500)} / month</span>
                 </div>
               </div>
               <div

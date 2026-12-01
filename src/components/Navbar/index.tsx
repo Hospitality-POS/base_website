@@ -109,6 +109,9 @@ const Navbar: React.FC = () => {
           <Link to="/paye-calculator" className={on('/paye-calculator')}>
             PAYE calculator
           </Link>
+          <Link to="/collabs" className={on('/collabs')}>
+            Collabs
+          </Link>
           <Link to="/contact" className={on('/contact')}>
             Contact
           </Link>

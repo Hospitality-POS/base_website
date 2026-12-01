@@ -2643,3 +2643,23 @@ a.cell:hover .go {
     grid-template-columns: 1fr;
   }
 }
+
+/* Header fits all links on smaller laptops (menu button takes over below 981px) */
+@media (min-width: 981px) and (max-width: 1180px) {
+  .nav {
+    gap: 14px;
+  }
+
+  .nav-links {
+    font-size: 0.86rem;
+  }
+
+  .nav-links > a,
+  .nav-links > .dd > button {
+    padding: 0.4em 0.55em;
+  }
+
+  .nav .btn {
+    padding: 0.65em 0.85em;
+  }
+}
