@@ -17,6 +17,10 @@ export const routes = [
         component: './Collabs',
       },
       {
+        path: '/collabs-terms',
+        component: './CollabsTerms',
+      },
+      {
         path: '/paye-calculator',
         component: './PayeCalculator',
       },

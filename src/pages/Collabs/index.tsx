@@ -469,11 +469,12 @@ const CollabsPage: React.FC = () => {
                           onChange={(e) => up('terms', e.target.checked)}
                         />
                         <label htmlFor="cb-terms">
-                          I agree to the Collabs terms: commission is earned on
-                          paid invoices of active clients I refer, and Base may
-                          review or end the partnership. See also the{' '}
-                          <Link to="/terms">Terms</Link> and{' '}
-                          <Link to="/privacy">Privacy Policy</Link>.
+                          I agree to the{' '}
+                          <Link to="/collabs-terms" target="_blank">
+                            Collabs Terms
+                          </Link>
+                          , the <Link to="/terms">Terms of Service</Link> and
+                          the <Link to="/privacy">Privacy Policy</Link>.
                         </label>
                       </span>
                       {errs.terms && <span className="err">{errs.terms}</span>}

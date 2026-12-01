@@ -113,6 +113,9 @@ const Footer: React.FC = () => (
               <Link to="/terms">Terms and conditions</Link>
             </li>
             <li>
+              <Link to="/collabs-terms">Collabs terms</Link>
+            </li>
+            <li>
               <Link to="/privacy">Privacy policy</Link>
             </li>
             <li>
