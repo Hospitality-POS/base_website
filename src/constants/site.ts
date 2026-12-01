@@ -1063,7 +1063,8 @@ export function estimate(o: EstimateInput) {
 /**
  * Business types offered at sign-up. The admin API links each to a
  * BusinessType record with the same name; unmatched names are kept on the
- * sign-up for an admin to link before activation.
+ * sign-up for an admin to link before activation. "Other" asks the visitor
+ * to describe the business, and that description is sent as the type.
  */
 export const BUSINESS_TYPES = [
   'Retail',
@@ -1073,4 +1074,5 @@ export const BUSINESS_TYPES = [
   'Spa & Salon',
   'Wholesale',
   'Property',
+  'Other',
 ];
