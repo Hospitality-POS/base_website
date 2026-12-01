@@ -83,6 +83,11 @@ const PrivacyPage: React.FC = () => {
             >
               Data Protection and Security
             </h2>
+            <p className="text-gray-600 leading-relaxed mb-4">
+              BasepointCloud Ltd is registered with the Office of the Data
+              Protection Commissioner (ODPC) of Kenya and processes personal
+              data in line with the Data Protection Act, 2019.
+            </p>
             <p className="text-gray-600 leading-relaxed">
               We implement appropriate technical and organizational measures to
               protect your personal information against unauthorized access,

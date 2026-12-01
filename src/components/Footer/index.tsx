@@ -42,6 +42,7 @@ const Footer: React.FC = () => (
           </div>
           <div className="badges">
             <span>KRA eTIMS ready</span>
+            <span>ODPC registered</span>
             <span>Made in Kenya</span>
           </div>
         </div>
@@ -124,7 +125,9 @@ const Footer: React.FC = () => (
         <nav aria-label="Legal">
           <Link to="/terms">Terms</Link>
           <Link to="/privacy">Privacy</Link>
-          <Link to="/privacy#data-protection">Data protection</Link>
+          <Link to="/privacy#data-protection">
+            Data protection (ODPC registered)
+          </Link>
         </nav>
       </div>
     </div>
