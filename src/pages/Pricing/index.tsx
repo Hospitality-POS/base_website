@@ -7,6 +7,8 @@ import {
   BANDU,
   CardPlan,
   CARDS,
+  DALA,
+  DALA_OFFPLAN,
   DUKA,
   DukaKey,
   estimate,
@@ -65,6 +67,8 @@ const PricingPage: React.FC = () => {
     mteja: '',
     ag: 0,
     bandu: 'free',
+    dala: '',
+    offplan: false,
     setup: 15000,
     y: true,
   });
@@ -147,6 +151,7 @@ const PricingPage: React.FC = () => {
     if (c.pesa) q.set('pesa', c.pesa);
     if (c.mteja) q.set('mteja', c.mteja);
     if (c.bandu) q.set('bandu', c.bandu);
+    if (c.dala) q.set('dala', c.dala);
     q.set('host', c.host);
     q.set('br', String(c.br));
     q.set('cycle', c.y ? 'Yearly' : 'Monthly');
@@ -162,8 +167,8 @@ const PricingPage: React.FC = () => {
   return (
     <>
       <SEO
-        title="Pricing | Base Duka, Pesa, Bandu and Mteja in KES"
-        description="Simple prices in Kenya shillings. Duka from KES 2,000 per branch, free plans for Pesa and Bandu, 10% off yearly and the first month free."
+        title="Pricing | Base Duka, Pesa, Bandu, Mteja and Dala in KES"
+        description="Simple prices in Kenya shillings. Duka from KES 2,000 per branch, free plans for Pesa and Bandu, Dala priced by units,10% off yearly and the first month free."
         canonical="/pricing"
       />
       <div className="wrap">
@@ -269,6 +274,26 @@ const PricingPage: React.FC = () => {
         )}
         {prod === 'pesa' && (
           <div className="under">Free plans combine with any paid plan.</div>
+        )}
+        {prod === 'dala' && (
+          <>
+            <div className="under">
+              <span className="addon">
+                Off-plan sales on Business
+                <b>+{fmt(DALA_OFFPLAN)}</b>
+              </span>
+              <span className="addon">
+                Commission on rent<b>None</b>
+              </span>
+            </div>
+            <p className="mini" style={{ marginTop: 10 }}>
+              Priced by units across all your properties: houses, flats, shops,
+              offices or plots. A unit counts once it is added, whether it is
+              let, vacant or for sale. Bands:{' '}
+              {DALA.map((d) => `${d.min}–${d.max} units`).join(' · ')} · over
+              500 by quote.
+            </p>
+          </>
         )}
         {prod === 'bandu' && (
           <div className="staff">
@@ -489,6 +514,33 @@ const PricingPage: React.FC = () => {
                 </div>
               </div>
               <div className="crow">
+                <label htmlFor="c-dala">Dala</label>
+                <div className="opts">
+                  <select
+                    id="c-dala"
+                    value={c.dala}
+                    onChange={(ev) => set('dala', ev.target.value)}
+                  >
+                    <option value="">None</option>
+                    {DALA.map((d) => (
+                      <option key={d.k} value={d.k}>
+                        {d.n} · {d.min}–{d.max} units
+                      </option>
+                    ))}
+                  </select>
+                  {c.dala === 'business' && (
+                    <label className="mini">
+                      <input
+                        type="checkbox"
+                        checked={c.offplan}
+                        onChange={(ev) => set('offplan', ev.target.checked)}
+                      />{' '}
+                      Off-plan sales +{fmt(DALA_OFFPLAN)}
+                    </label>
+                  )}
+                </div>
+              </div>
+              <div className="crow">
                 <label htmlFor="c-setup">Setup</label>
                 <div className="opts">
                   <select
@@ -625,7 +677,8 @@ const PricingPage: React.FC = () => {
             <details>
               <summary>What&apos;s charged per branch?</summary>
               <p>
-                Only Duka. Pesa, Mteja and Bandu are one price per business.
+                Only Duka. Pesa, Mteja, Bandu and Dala are one price per
+                business. Bandu goes by staff count and Dala by number of units.
               </p>
             </details>
             <details>

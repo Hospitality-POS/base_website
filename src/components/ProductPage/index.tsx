@@ -5,6 +5,7 @@ import SEO from '@/components/SEO';
 import { useLivePlans } from '@/constants/livePlans';
 import {
   BANDU,
+  DALA,
   displayName,
   DUKA,
   DukaKey,
@@ -24,6 +25,10 @@ const livePrice = (k: string, planName: string): string | null => {
   if (k === 'bandu') {
     const b = BANDU.find((x) => x.n.toLowerCase() === tier);
     if (b) return fmt(b.p);
+  }
+  if (k === 'dala') {
+    const d = DALA.find((x) => x.n.toLowerCase() === tier);
+    if (d) return fmt(d.p);
   }
   return null;
 };

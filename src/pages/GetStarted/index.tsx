@@ -8,6 +8,8 @@ import {
   bandu,
   BUSINESS_TYPES,
   cap,
+  DALA,
+  dala,
   DUKA,
   DukaKey,
   estimate,
@@ -31,6 +33,8 @@ const DEFAULTS = {
   banduPlan: 'free',
   mteja: false,
   mtejaPlan: 'starter',
+  dala: false,
+  dalaPlan: 'starter',
   host: 'cl' as Host,
   br: '1',
   cycle: 'Monthly',
@@ -56,7 +60,8 @@ const DEFAULTS = {
   terms: false,
 };
 type Form = typeof DEFAULTS;
-type ProductKey = 'duka' | 'pesa' | 'bandu' | 'mteja';
+type ProductKey = 'duka' | 'pesa' | 'bandu' | 'mteja' | 'dala';
+const KEYS: ProductKey[] = ['duka', 'pesa', 'bandu', 'mteja', 'dala'];
 const PRODUCTS: {
   k: ProductKey;
   n: string;
@@ -99,6 +104,12 @@ const PRODUCTS: {
       ['business', 'Business'],
       ['pro', 'Pro'],
     ],
+  },
+  {
+    k: 'dala',
+    n: 'Base Dala',
+    t: 'Property',
+    plans: DALA.map((d) => [d.k, `${d.n} · ${d.min}–${d.max} units`]),
   },
 ];
 const STEPS = ['Plan', 'Business', 'Tax', 'You', 'Review'];
@@ -186,14 +197,12 @@ const GetStarted: React.FC = () => {
   useEffect(() => {
     const next: Form = { ...DEFAULTS, ...(load() || {}) };
     const p = params.get('product');
-    if (p && ['duka', 'pesa', 'bandu', 'mteja'].includes(p)) {
-      (['duka', 'pesa', 'bandu', 'mteja'] as ProductKey[]).forEach(
-        (k) => ((next as any)[k] = k === p),
-      );
+    if (p && (KEYS as string[]).includes(p)) {
+      KEYS.forEach((k) => ((next as any)[k] = k === p));
       const plan = params.get('plan');
       if (plan) (next as any)[`${p}Plan`] = plan;
     }
-    (['duka', 'pesa', 'bandu', 'mteja'] as ProductKey[]).forEach((k) => {
+    KEYS.forEach((k) => {
       const v = params.get(k);
       if (v !== null && !p) {
         (next as any)[k] = !!v;
@@ -237,6 +246,7 @@ const GetStarted: React.FC = () => {
         mteja: f.mteja ? f.mtejaPlan : '',
         ag: 0,
         bandu: f.bandu ? f.banduPlan : '',
+        dala: f.dala ? f.dalaPlan : '',
         setup: SETUP[f.setup].fee,
         y: f.cycle === 'Yearly',
         etims: f.vat && f.etims,
@@ -249,6 +259,8 @@ const GetStarted: React.FC = () => {
   const planLabel = (k: ProductKey) =>
     k === 'bandu'
       ? bandu(f.banduPlan).n
+      : k === 'dala'
+      ? dala(f.dalaPlan).n
       : k === 'duka'
       ? DUKA[f.dukaPlan as DukaKey].n
       : cap((f as any)[`${k}Plan`]);

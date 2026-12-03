@@ -11,7 +11,7 @@
  */
 import { useEffect, useState } from 'react';
 
-import { BANDU, CARDS, DUKA, DukaKey, SIGNUP_API, SIMPLE } from './site';
+import { BANDU, CARDS, DALA, DUKA, DukaKey, SIGNUP_API, SIMPLE } from './site';
 
 export interface LivePlan {
   _id: string;
@@ -30,7 +30,7 @@ export const PLAN_REFS: Record<string, { id: string; name: string }> = {};
 
 /**
  * Monthly price. Per-branch plans (Duka) keep it in `unit_pricing`;
- * flat-rate plans (Pesa, Bandu, Mteja) keep it in `pricing`.
+ * flat-rate plans (Pesa, Bandu, Mteja, Dala) keep it in `pricing`.
  */
 const monthly = (p: LivePlan) => {
   const v =
@@ -55,12 +55,18 @@ export const keyFor = (p: LivePlan): string | null => {
     return host ? `duka:${tier}:${host}` : null;
   }
   if (mod === 'bandu' || mod === 'payroll') {
-    const band = name.match(/pro\s*(\d{3})/);
+    const band = name.match(/pro\s*(\d{2,3})/);
     if (band) return `bandu:pro${band[1]}`;
     return tier ? `bandu:${tier}` : null;
   }
   if (mod === 'pesa' || mod === 'accounts') return tier ? `pesa:${tier}` : null;
   if (mod === 'mteja' || mod === 'crm') return tier ? `mteja:${tier}` : null;
+  if (mod === 'dala' || mod === 'property') {
+    // "Dala Early Access" is a promo plan on the Starter tier; the real
+    // Starter plan is the one the website prices and signs up to.
+    if (/early access/.test(name)) return null;
+    return tier ? `dala:${tier}` : null;
+  }
   return null;
 };
 
@@ -85,11 +91,11 @@ export function applyLivePlans(plans: LivePlan[]) {
           if (card && !card.q) card.p = price;
           applied++;
         }
-      } else if (mod === 'bandu') {
-        const b = BANDU.find((x) => x.k === tier);
+      } else if (mod === 'bandu' || mod === 'dala') {
+        const b = (mod === 'bandu' ? BANDU : DALA).find((x) => x.k === tier);
         if (b) {
           b.p = price;
-          const card = CARDS.bandu.plans?.find((c) => c.k === tier);
+          const card = CARDS[mod].plans?.find((c) => c.k === tier);
           if (card && !card.q) card.p = price;
           applied++;
         }
