@@ -344,15 +344,15 @@ export const PRODUCTS: Product[] = [
     ],
     prices: [
       { n: 'Free', p: '0', note: '1–4 staff' },
-      { n: 'Starter', p: '1,500', note: '5–10 staff' },
-      { n: 'Business', p: '2,500', note: '11–25 staff' },
-      { n: 'Pro', p: '3,500', note: '26–50 staff, bands to 300' },
+      { n: 'Starter', p: '1,300', note: '5–10 staff' },
+      { n: 'Business', p: '2,200', note: '11–25 staff' },
+      { n: 'Pro', p: '2,700', note: '26–50 staff, bands to 300' },
     ],
     pricingTab: 'bandu',
     faq: [
       [
         'How is Bandu priced?',
-        'By the number of staff on payroll, per business. Bands run from Free (1–4) to Pro 300 (201–300).',
+        'By the number of staff on payroll, per business. Bands run from Free (1–4) to Pro 300 (251–300), and over 300 staff is by quote.',
       ],
       [
         'Do deductions stay current?',
@@ -454,7 +454,7 @@ export const PRODUCTS: Product[] = [
     name: 'Dala',
     tag: 'Property',
     short: 'Units, leases and rent tracking for landlords and agents.',
-    from: 'Early access',
+    from: 'Priced by units',
     seo: {
       title: 'Base Dala | Property Management Software Kenya',
       description:
@@ -504,10 +504,21 @@ export const PRODUCTS: Product[] = [
       ['Letting agents', 'Manage portfolios for several owners.'],
       ['Developers', 'Unit sales and handover tracking.'],
     ],
+    prices: [
+      { n: 'Starter', p: '3,000', note: '1–50 units · 3 users' },
+      { n: 'Business', p: '5,500', note: '51–150 units · 10 users' },
+      { n: 'Pro', p: '10,000', note: '151–500 units · off-plan sales' },
+      { n: 'Enterprise', p: 'By quote', note: 'Over 500 units' },
+    ],
+    pricingTab: 'dala',
     faq: [
       [
         'How much does Dala cost?',
-        'Dala is in early access. Talk to us for pricing.',
+        'It depends on how many units you manage, with Starter, Business and Pro plans and a custom quote over 500 units. Current prices are on the pricing page, and the first month is free.',
+      ],
+      [
+        'What counts as a unit?',
+        'Every house, flat, shop, office or plot you add, whether it is let, vacant or for sale.',
       ],
       [
         'Does Dala collect rent?',
@@ -836,15 +847,27 @@ export const SIMPLE = {
 
 export const BANDU = [
   { k: 'free', n: 'Free', min: 1, max: 4, p: 0 },
-  { k: 'starter', n: 'Starter', min: 5, max: 10, p: 1500 },
-  { k: 'business', n: 'Business', min: 11, max: 25, p: 2500 },
-  { k: 'pro', n: 'Pro', min: 26, max: 50, p: 3500 },
-  { k: 'pro100', n: 'Pro 100', min: 51, max: 100, p: 4500 },
-  { k: 'pro150', n: 'Pro 150', min: 101, max: 150, p: 5500 },
-  { k: 'pro200', n: 'Pro 200', min: 151, max: 200, p: 6500 },
-  { k: 'pro300', n: 'Pro 300', min: 201, max: 300, p: 8500 },
+  { k: 'starter', n: 'Starter', min: 5, max: 10, p: 1300 },
+  { k: 'business', n: 'Business', min: 11, max: 25, p: 2200 },
+  { k: 'pro', n: 'Pro', min: 26, max: 50, p: 2700 },
+  { k: 'pro75', n: 'Pro 75', min: 51, max: 75, p: 3200 },
+  { k: 'pro100', n: 'Pro 100', min: 76, max: 100, p: 3600 },
+  { k: 'pro150', n: 'Pro 150', min: 101, max: 150, p: 4500 },
+  { k: 'pro200', n: 'Pro 200', min: 151, max: 200, p: 5400 },
+  { k: 'pro250', n: 'Pro 250', min: 201, max: 250, p: 6300 },
+  { k: 'pro300', n: 'Pro 300', min: 251, max: 300, p: 7200 },
 ];
 export const bandu = (k: string) => BANDU.find((b) => b.k === k)!;
+
+/** Dala is priced by the number of units managed, per business. */
+export const DALA = [
+  { k: 'starter', n: 'Starter', min: 1, max: 50, p: 3000 },
+  { k: 'business', n: 'Business', min: 51, max: 150, p: 5500 },
+  { k: 'pro', n: 'Pro', min: 151, max: 500, p: 10000 },
+];
+export const dala = (k: string) => DALA.find((b) => b.k === k)!;
+/** Off-plan sales module, an add-on on Dala Business. */
+export const DALA_OFFPLAN = 2000;
 
 export interface CardPlan {
   k: string;
@@ -920,14 +943,14 @@ export const CARDS: Record<
       {
         k: 'starter',
         n: 'Starter',
-        p: 1500,
+        p: 1300,
         for: '5–10 staff',
         inc: ['Everything in Free'],
       },
       {
         k: 'business',
         n: 'Business',
-        p: 2500,
+        p: 2200,
         pop: true,
         for: '11–25 staff',
         inc: ['+ Attendance', 'Leave & approvals'],
@@ -935,7 +958,7 @@ export const CARDS: Record<
       {
         k: 'pro',
         n: 'Pro',
-        p: 3500,
+        p: 2700,
         for: '26–50 staff',
         inc: ['+ Leave calendar', 'Payroll posted to Pesa', 'HR reports'],
       },
@@ -987,6 +1010,56 @@ export const CARDS: Record<
       },
     ],
   },
+  dala: {
+    t: 'Base Dala',
+    per: 'per month',
+    plans: [
+      {
+        k: 'starter',
+        n: 'Starter',
+        p: 3000,
+        for: '1–50 units · 3 users',
+        inc: [
+          'Properties, units, tenants & leases',
+          'Rent invoices & payments',
+          'Arrears & tenant statements',
+          'Maintenance requests',
+        ],
+      },
+      {
+        k: 'business',
+        n: 'Business',
+        p: 5500,
+        pop: true,
+        for: '51–150 units · 10 users',
+        inc: [
+          '+ Property documents',
+          'Maintenance costs',
+          'Full reports & exports',
+          `Off-plan sales +${DALA_OFFPLAN.toLocaleString('en-KE')}`,
+        ],
+      },
+      {
+        k: 'pro',
+        n: 'Pro',
+        p: 10000,
+        for: '151–500 units · unlimited users',
+        inc: [
+          '+ Off-plan & plot sales',
+          'Payment plans & instalments',
+          'Agent commissions',
+          'Portfolio dashboard',
+        ],
+      },
+      {
+        k: 'enterprise',
+        n: 'Enterprise',
+        q: true,
+        for: 'Over 500 units',
+        inc: ['Several companies or developers', 'Custom integrations'],
+      },
+    ],
+  },
 };
 
 export const SETUP: Record<string, { n: string; fee: number }> = {
@@ -1005,6 +1078,8 @@ export interface EstimateInput {
   mteja: string;
   ag: number;
   bandu: string;
+  dala?: string;
+  offplan?: boolean;
   setup: number;
   y: boolean;
   etims?: boolean;
@@ -1052,6 +1127,15 @@ export function estimate(o: EstimateInput) {
     const b = bandu(o.bandu);
     lines.push([`Bandu ${b.n}`, b.p]);
     m += b.p;
+  }
+  if (o.dala) {
+    const d = dala(o.dala);
+    lines.push([`Dala ${d.n} · up to ${d.max} units`, d.p]);
+    m += d.p;
+    if (o.offplan && o.dala === 'business') {
+      lines.push(['Off-plan sales module', DALA_OFFPLAN]);
+      m += DALA_OFFPLAN;
+    }
   }
   let setup = o.setup;
   if (setup === 35000 && o.duka)
