@@ -206,6 +206,45 @@ body {
 }
 
 /*
+ * Falling snow in the banner: three flake layers, each tile moving down
+ * exactly one tile height per loop so it repeats seamlessly. Bigger tiles
+ * move further in the same time, so the near (larger, brighter) flakes fall
+ * faster than the far ones.
+ */
+.xmas-bar::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background-image: radial-gradient(
+      circle,
+      rgba(255, 255, 255, 90%) 1.6px,
+      transparent 2.2px
+    ),
+    radial-gradient(circle, rgba(255, 255, 255, 60%) 1.2px, transparent 1.8px),
+    radial-gradient(circle, rgba(255, 255, 255, 35%) 0.9px, transparent 1.4px);
+  background-size: 70px 70px, 46px 46px, 28px 28px;
+  background-position: 0 0, 23px 11px, 9px 17px;
+  animation: xmas-snow 7s linear infinite;
+}
+
+@keyframes xmas-snow {
+  from {
+    background-position: 0 0, 23px 11px, 9px 17px;
+  }
+
+  to {
+    background-position: 0 70px, 23px 57px, 9px 45px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .xmas-bar::before {
+    animation: none;
+  }
+}
+
+/*
  * Falling Christmas stars (ChristmasStarfall): from the top of the page,
  * through the banner and header, fading out at the bottom of the hero.
  * Sits under the sticky header (z-index 50) so stars drift behind its
